@@ -1,0 +1,76 @@
+[
+  {
+    "name": "GMAIL_LIST_THREADS",
+    "toolkit": "googlesuper",
+    "description": "List Gmail threads",
+    "input_schema": {
+      "properties": {
+        "query": { "type": "string" }
+      },
+      "required": []
+    },
+    "output_schema": {
+      "properties": {
+        "thread_id": { "type": "string" },
+        "threads": { "type": "array" }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "GMAIL_REPLY_TO_THREAD",
+    "toolkit": "googlesuper",
+    "description": "Reply to a Gmail thread",
+    "input_schema": {
+      "properties": {
+        "thread_id": { "type": "string" },
+        "body": { "type": "string" }
+      },
+      "required": ["thread_id", "body"]
+    },
+    "output_schema": {
+      "properties": {
+        "message_id": { "type": "string" }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "GITHUB_LIST_ISSUES",
+    "toolkit": "github",
+    "description": "List issues in a repository",
+    "input_schema": {
+      "properties": {
+        "owner": { "type": "string" },
+        "repo": { "type": "string" }
+      },
+      "required": ["owner", "repo"]
+    },
+    "output_schema": {
+      "properties": {
+        "issue_number": { "type": "number" }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "GITHUB_COMMENT_ISSUE",
+    "toolkit": "github",
+    "description": "Comment on an issue",
+    "input_schema": {
+      "properties": {
+        "owner": { "type": "string" },
+        "repo": { "type": "string" },
+        "issue_number": { "type": "number" },
+        "body": { "type": "string" }
+      },
+      "required": ["owner", "repo", "issue_number", "body"]
+    },
+    "output_schema": {
+      "properties": {
+        "comment_id": { "type": "number" }
+      },
+      "required": []
+    }
+  }
+]

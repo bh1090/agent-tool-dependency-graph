@@ -1,0 +1,11 @@
+flowchart LR
+  gmail_list_threads_0["GMAIL_LIST_THREADS
+(googlesuper)"]
+  gmail_reply_to_thread_1["GMAIL_REPLY_TO_THREAD
+(googlesuper)"]
+  github_list_issues_2["GITHUB_LIST_ISSUES
+(github)"]
+  github_comment_issue_3["GITHUB_COMMENT_ISSUE
+(github)"]
+  gmail_list_threads_0 -->|thread_id| gmail_reply_to_thread_1
+  github_list_issues_2 -->|issue_number| github_comment_issue_3

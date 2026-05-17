@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Local Environment & Credentials
+.env*
+
+# IDE and System Files
+.vscode/
+.DS_Store
+Thumbs.db

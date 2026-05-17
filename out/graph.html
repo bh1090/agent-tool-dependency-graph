@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dependency Graph Viewer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #0f1b2d;
+        --panel: #16243a;
+        --ink: #f4f7ff;
+        --muted: #c1cbe0;
+        --accent: #f59f00;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        background: radial-gradient(circle at top, #1a2a4a 0%, #0f1b2d 55%, #0b1423 100%);
+        color: var(--ink);
+      }
+      header {
+        padding: 20px 24px 8px 24px;
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: 22px;
+        letter-spacing: 0.3px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 24px;
+        background: var(--panel);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .toolbar button,
+      .toolbar input[type="file"] {
+        font-size: 14px;
+      }
+      button {
+        background: var(--accent);
+        color: #111;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(240px, 380px) 1fr;
+        gap: 16px;
+        padding: 16px 24px 24px 24px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 70vh;
+        background: #0b1423;
+        color: var(--ink);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 12px;
+        font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .viewer {
+        background: #0b1423;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 16px;
+        overflow: auto;
+      }
+      .viewer svg {
+        width: 100%;
+        height: auto;
+      }
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dependency Graph Viewer</h1>
+      <p>Load graph.mmd and render it with Mermaid.</p>
+    </header>
+    <div class="toolbar">
+      <input id="fileInput" type="file" accept=".mmd,.txt" />
+      <button id="renderBtn">Render</button>
+      <button id="loadBtn" class="secondary">Load graph.mmd</button>
+      <button id="loadGoogleBtn" class="secondary">Load graph-googlesuper.mmd</button>
+      <button id="loadGithubBtn" class="secondary">Load graph-github.mmd</button>
+      <button id="loadGithubSlimBtn" class="secondary">Load graph-github-slim.mmd</button>
+      <button id="loadSlimBtn" class="secondary">Load graph-slim.mmd</button>
+    </div>
+    <div class="layout">
+      <textarea id="source" spellcheck="false">flowchart LR
+  example_a["Example A"]
+  example_b["Example B"]
+  example_a -->|input| example_b</textarea>
+      <div id="viewer" class="viewer"></div>
+    </div>
+
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+
+      const sourceEl = document.getElementById("source");
+      const viewerEl = document.getElementById("viewer");
+      const renderBtn = document.getElementById("renderBtn");
+      const loadBtn = document.getElementById("loadBtn");
+      const loadGoogleBtn = document.getElementById("loadGoogleBtn");
+      const loadGithubBtn = document.getElementById("loadGithubBtn");
+      const loadGithubSlimBtn = document.getElementById("loadGithubSlimBtn");
+      const loadSlimBtn = document.getElementById("loadSlimBtn");
+      const fileInput = document.getElementById("fileInput");
+
+      mermaid.initialize({ startOnLoad: false, theme: "dark" });
+
+      async function renderGraph() {
+        const diagram = sourceEl.value.trim();
+        if (!diagram) {
+          viewerEl.textContent = "No Mermaid diagram to render.";
+          return;
+        }
+        const { svg } = await mermaid.render("graph", diagram);
+        viewerEl.innerHTML = svg;
+      }
+
+      async function tryLoadGraph(fileName) {
+        try {
+          const response = await fetch(fileName);
+          if (!response.ok) {
+            throw new Error("graph file not found");
+          }
+          const text = await response.text();
+          sourceEl.value = text;
+          await renderGraph();
+        } catch (error) {
+          viewerEl.textContent =
+            "Unable to load graph.mmd automatically. Use the file picker or paste contents.";
+        }
+      }
+
+      renderBtn.addEventListener("click", renderGraph);
+      loadBtn.addEventListener("click", () => tryLoadGraph("graph.mmd"));
+      loadGoogleBtn.addEventListener("click", () => tryLoadGraph("graph-googlesuper.mmd"));
+      loadGithubBtn.addEventListener("click", () => tryLoadGraph("graph-github.mmd"));
+      loadGithubSlimBtn.addEventListener("click", () => tryLoadGraph("graph-github-slim.mmd"));
+      loadSlimBtn.addEventListener("click", () => tryLoadGraph("graph-slim.mmd"));
+      fileInput.addEventListener("change", async (event) => {
+        const file = event.target.files?.[0];
+        if (!file) {
+          return;
+        }
+        sourceEl.value = await file.text();
+        await renderGraph();
+      });
+
+      await tryLoadGraph("graph.mmd");
+    </script>
+  </body>
+</html>

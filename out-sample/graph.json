@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "GMAIL_LIST_THREADS",
+      "name": "GMAIL_LIST_THREADS",
+      "toolkit": "googlesuper",
+      "description": "List Gmail threads",
+      "inputCount": 1,
+      "outputCount": 2
+    },
+    {
+      "id": "GMAIL_REPLY_TO_THREAD",
+      "name": "GMAIL_REPLY_TO_THREAD",
+      "toolkit": "googlesuper",
+      "description": "Reply to a Gmail thread",
+      "inputCount": 2,
+      "outputCount": 1
+    },
+    {
+      "id": "GITHUB_LIST_ISSUES",
+      "name": "GITHUB_LIST_ISSUES",
+      "toolkit": "github",
+      "description": "List issues in a repository",
+      "inputCount": 2,
+      "outputCount": 1
+    },
+    {
+      "id": "GITHUB_COMMENT_ISSUE",
+      "name": "GITHUB_COMMENT_ISSUE",
+      "toolkit": "github",
+      "description": "Comment on an issue",
+      "inputCount": 4,
+      "outputCount": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "GMAIL_LIST_THREADS",
+      "to": "GMAIL_REPLY_TO_THREAD",
+      "label": "thread_id",
+      "confidence": "high",
+      "reason": "Exact field match"
+    },
+    {
+      "from": "GITHUB_LIST_ISSUES",
+      "to": "GITHUB_COMMENT_ISSUE",
+      "label": "issue_number",
+      "confidence": "high",
+      "reason": "Exact field match"
+    }
+  ],
+  "stats": {
+    "nodeCount": 4,
+    "edgeCount": 2,
+    "unresolvedRequiredInputs": 6
+  },
+  "unresolvedInputs": [
+    {
+      "toolId": "GMAIL_REPLY_TO_THREAD",
+      "toolName": "GMAIL_REPLY_TO_THREAD",
+      "input": "body"
+    },
+    {
+      "toolId": "GITHUB_LIST_ISSUES",
+      "toolName": "GITHUB_LIST_ISSUES",
+      "input": "owner"
+    },
+    {
+      "toolId": "GITHUB_LIST_ISSUES",
+      "toolName": "GITHUB_LIST_ISSUES",
+      "input": "repo"
+    },
+    {
+      "toolId": "GITHUB_COMMENT_ISSUE",
+      "toolName": "GITHUB_COMMENT_ISSUE",
+      "input": "owner"
+    },
+    {
+      "toolId": "GITHUB_COMMENT_ISSUE",
+      "toolName": "GITHUB_COMMENT_ISSUE",
+      "input": "repo"
+    },
+    {
+      "toolId": "GITHUB_COMMENT_ISSUE",
+      "toolName": "GITHUB_COMMENT_ISSUE",
+      "input": "body"
+    }
+  ]
+}
